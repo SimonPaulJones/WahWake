@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WahWake</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Transport and recording controls">
+        <div class="brand">
+          <span class="status-light" id="audioStatus"></span>
+          <div>
+            <h1>WahWake</h1>
+            <p id="statusText">Audio engine idle</p>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="transport-button play" id="playButton" type="button" aria-label="Play">
+            <span class="transport-icon play-icon" aria-hidden="true"></span>
+          </button>
+          <button class="transport-button stop" id="stopButton" type="button" aria-label="Stop">
+            <span class="transport-icon stop-icon" aria-hidden="true"></span>
+          </button>
+          <button class="transport-button record" id="recordButton" type="button" aria-label="Record armed slot">
+            <span class="transport-icon record-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="master-controls">
+          <label>
+            <span>Tempo</span>
+            <input id="tempoInput" type="number" min="40" max="240" value="96">
+          </label>
+          <label>
+            <span>Beats/bar</span>
+            <input id="beatsInput" type="number" min="1" max="12" value="4">
+          </label>
+          <label>
+            <span>Bars</span>
+            <input id="barsInput" type="number" min="1" max="16" value="2">
+          </label>
+          <button class="metronome-button" id="metroToggle" type="button" aria-label="Toggle metronome" aria-pressed="false">
+            <span class="metronome-icon" aria-hidden="true">
+              <i></i>
+              <b></b>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="inputs-panel" aria-label="Input device controls">
+        <div class="input-group">
+          <label for="inputOne">Input A</label>
+          <select id="inputOne"></select>
+        </div>
+        <div class="input-group">
+          <label for="inputTwo">Input B</label>
+          <select id="inputTwo"></select>
+        </div>
+        <div class="input-mode" role="group" aria-label="Recording source mode">
+          <button id="singleInputMode" class="mode-button active" type="button">Single</button>
+          <button id="dualInputMode" class="mode-button" type="button">Dual Mix</button>
+        </div>
+        <button id="refreshDevices" class="secondary-button" type="button">Refresh Inputs</button>
+      </section>
+
+      <section class="loop-info" aria-live="polite">
+        <div>
+          <strong id="loopLength">Loop: 5.00s</strong>
+          <span id="nextAction">Arm a slot, then record one loop.</span>
+        </div>
+        <div class="activity-panel">
+          <div class="metronome-visual" id="metroVisual" aria-label="Metronome beat lights"></div>
+          <div class="level-shell">
+            <span>Input level</span>
+            <div class="meter" aria-label="Input level meter"><i id="inputMeter"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slots" id="slots" aria-label="Loop slots"></section>
+    </main>
+
+    <template id="slotTemplate">
+      <article class="slot">
+        <div class="slot-header">
+          <div>
+            <p class="slot-number"></p>
+            <h2 class="slot-name"></h2>
+          </div>
+          <button class="arm-button" type="button">Arm</button>
+        </div>
+
+        <canvas class="waveform" width="720" height="112" aria-hidden="true"></canvas>
+
+        <div class="slot-meta">
+          <span class="sample-state">Empty</span>
+          <span class="sample-time">0.00s</span>
+        </div>
+
+        <div class="slot-actions">
+          <button class="mute-button" type="button">On</button>
+          <button class="remove-button" type="button">Clear</button>
+        </div>
+
+        <div class="sliders">
+          <label>
+            <span>Volume</span>
+            <input class="volume-slider" type="range" min="0" max="1.4" step="0.01" value="1">
+          </label>
+          <label>
+            <span>Pan</span>
+            <input class="pan-slider" type="range" min="-1" max="1" step="0.01" value="0">
+          </label>
+        </div>
+
+        <div class="offset-row">
+          <button class="offset-minus" type="button">-10 ms</button>
+          <output class="offset-value">0 ms</output>
+          <button class="offset-plus" type="button">+10 ms</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

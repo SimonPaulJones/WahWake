@@ -1,0 +1,20 @@
+{
+  "name": "wahwake",
+  "version": "0.1.0",
+  "description": "WahWake, a minimalist web based audio loop machine for local performance.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "audio",
+    "looper",
+    "web-audio"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
