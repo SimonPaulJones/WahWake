@@ -1,8 +1,9 @@
 # Dependencies
 node_modules/
 
-# Build output
-dist/
+# Build output (track the exe, ignore everything else in dist)
+dist/*
+!dist/wahwake.exe
 
 # Environment
 .env
