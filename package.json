@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "description": "WahWake, a minimalist web based audio loop machine for local performance.",
   "main": "server.js",
+  "bin": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build:win": "pkg . --output dist/wahwake.exe"
   },
   "keywords": [
     "audio",
@@ -16,5 +18,17 @@
   "license": "MIT",
   "engines": {
     "node": ">=18"
+  },
+  "pkg": {
+    "targets": [
+      "node18-win-x64"
+    ],
+    "assets": [
+      "public/**/*"
+    ],
+    "outputPath": "dist"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
   }
 }
